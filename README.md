@@ -38,6 +38,27 @@ composer require lcobucci/jwt
 The documentation of the **stable** version is on branch
 [3.3](https://github.com/lcobucci/jwt/blob/3.3/README.md).
 
+## Health check endpoint
+
+A liveness endpoint is available at `GET /health` (or `<base path>/health` when
+the host application mounts it under a prefix). It only reports that the
+application entry point is alive and able to respond; it does not check
+databases, caches, or any other dependency.
+
+```shell
+curl -i http://<host>/health
+# HTTP/1.1 200 OK
+# Content-Type: application/json
+#
+# {"status":"ok"}
+```
+
+- Only `GET` succeeds. Other methods (`POST`, `PUT`, `PATCH`, `DELETE`, ...) get
+  `405 Method Not Allowed` with an `Allow: GET` header and an empty body.
+- No authentication is required and unknown query parameters are ignored.
+- A host application can mount `Lcobucci\JWT\Health\Probe::respond()` at its
+  `/health` route, or serve the `health.php` front controller directly.
+
 ## Supported by Auth0 ![auth0](http://passportjs.org/images/supported_logo.svg)
 
 If you want to add secure token based authentication to your PHP projects, feel
